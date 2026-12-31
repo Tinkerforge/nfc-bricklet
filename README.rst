@@ -52,3 +52,23 @@ have CMake installed (http://www.cmake.org/cmake/resources/software.html).
 After that you can build the firmware by invoking make in software/.
 The firmware (.zbin) can then be found in software/build/ and uploaded
 with brickv (click button "Flashing" on start screen).
+
+Virtual NFC Bricklet
+--------------------
+
+software/emulator/ runs this firmware on simulated hardware with a simulated
+PN7150 and NFC tag. It is used to test the WARP4 firmware in esp-emulator
+(https://github.com/espressif/esp-emulator) without hardware.
+
+If clang and Rust with the wasm32-unknown-unknown target are installed, make
+also creates software/build/nfc-bricklet-firmware.wasm. To build only this
+file, use software/emulator/build.py.
+
+- c/hardware.c replaces the hardware access of the firmware.
+- src/pn7150.rs contains the PN7150 and the tag. Only the simple mode is
+  supported. It can read the IDs of all tag types.
+- The parts that are used by all Bricklets are in bricklib2/emulator/.
+- Add new source files to build.py.
+
+Copy the .wasm together with the .zbin to software/src/modules/nfc_bricklet/ in
+esp32-firmware. The usage is described in software/test_runner/README.md there.
